@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Het Patel | Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+                            '66%': { transform: 'translate(-25px, 25px) scale(0.94)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom glassmorphism & scrollbar styling */
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.45);
+            box-shadow: 0 20px 35px -15px rgba(99, 102, 241, 0.25);
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 -left-10 w-72 h-72 sm:w-96 sm:h-96 bg-indigo-500/20 dark:bg-indigo-600/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-20 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-cyan-400/20 dark:bg-cyan-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-16 left-1/3 w-72 h-72 sm:w-96 sm:h-96 bg-purple-500/20 dark:bg-purple-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-4000"></div>
+        <!-- Subtle dot grid overlay -->
+        <div class="absolute inset-0 bg-[radial-gradient(#64748b22_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 px-4 pt-4">
+        <nav class="max-w-6xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg shadow-slate-900/5 dark:shadow-black/20">
+            <!-- Brand / ID -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    HP
+                </div>
+                <div class="flex flex-col">
+                    <span id="navName" class="text-sm font-bold leading-tight tracking-tight">Het Patel</span>
+                    <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 leading-tight">24DCE090</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-1 bg-slate-200/60 dark:bg-slate-900/60 p-1 rounded-xl">
+                <a href="#home" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-white transition-all">Home</a>
+                <a href="#about" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-white transition-all">About</a>
+                <a href="#work" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-white transition-all">Work</a>
+                <a href="#contact" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-white transition-all">Contact</a>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2">
+                <button id="openCustomizeBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    Customize
+                </button>
+                <button id="themeToggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass rounded-2xl p-3 shadow-xl animate-fade-in">
+            <div class="flex flex-col gap-1">
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">Home</a>
+                <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">About</a>
+                <a href="#work" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">Work</a>
+                <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">Contact</a>
+                <button id="mobileCustomizeBtn" class="mt-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    Edit Profile & Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-20 space-y-24 sm:space-y-32">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="scroll-mt-32">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-indigo-600 dark:text-indigo-300">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Available for collaborations & internships • ID: 24DCE090
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                        Hi, I'm
+                        <span id="heroName" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">Het Patel</span>
+                    </h1>
+
+                    <p id="heroRole" class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-medium">
+                        Computer Engineering Student & Full-Stack Developer
+                    </p>
+
+                    <p id="heroBio" class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                        Passionate about building clean, interactive web applications and solving real-world problems with modern technologies at CHARUSAT.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#work" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 transition-all hover:scale-[1.02]">
+                            View My Work
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass font-semibold text-sm hover:border-indigo-500/50 transition-all">
+                            <i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i>
+                            Contact Me
+                        </a>
+                        <button id="heroCustomizeBtn" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                            Edit Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Quote & Profile Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden animate-float shadow-2xl shadow-indigo-500/10">
+                        <div class="absolute -top-12 -right-12 w-36 h-36 bg-indigo-500/20 rounded-full blur-2xl"></div>
+                        <div class="relative space-y-6">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">Featured Quote</span>
+                                <i data-lucide="quote" class="w-6 h-6 text-indigo-500/50"></i>
+                            </div>
+                            <blockquote id="heroQuote" class="text-lg sm:text-xl font-medium leading-relaxed text-slate-800 dark:text-slate-100 italic">
+                                "First, solve the problem. Then, write the code. Build things that matter."
+                            </blockquote>
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
+                                        HP
+                                    </div>
+                                    <div>
+                                        <p id="cardName" class="text-sm font-semibold">Het Patel</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">CHARUSAT • CE</p>
+                                    </div>
+                                </div>
+                                <span id="projectCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                                    2 Projects
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & SKILLS SECTION -->
+        <section id="about" class="scroll-mt-28">
+            <div class="glass rounded-3xl p-6 sm:p-10 space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-1">01. About & Skills</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Who I Am & What I Use</h2>
+                    </div>
+                    <button id="aboutCustomizeBtn" class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white transition-all">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        Customize Profile
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-semibold text-base">Education</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">B.Tech in Computer Engineering<br>CHARUSAT University</p>
+                        <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 pt-1">Student ID: 24DCE090</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-semibold text-base">Focus</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Full-stack web development, interactive UI/UX design, and scalable software architecture.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-semibold text-base">Tech Stack</h3>
+                        <div id="skillsContainer" class="flex flex-wrap gap-2">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK (COMPLETED PROJECTS BOX) SECTION -->
+        <section id="work" class="scroll-mt-28 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-1">02. Completed Projects</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Work Box</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any project name to open its live URL. Use the <span class="font-bold text-indigo-500">+</span> button to upload new work.</p>
+                </div>
+
+                <!-- Prominent + Add Work Button -->
+                <button id="openAddWorkBtn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.03] active:scale-[0.98] self-start sm:self-auto">
+                    <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </span>
+                    Add Work
+                </button>
+            </div>
+
+            <!-- Dedicated Work Box Container -->
+            <div class="glass rounded-3xl p-5 sm:p-8">
+                <div id="workGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Project cards rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State (shown if all projects deleted) -->
+                <div id="emptyWorkState" class="hidden text-center py-14 space-y-3">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                        <i data-lucide="folder-plus" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">No projects yet</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Click the "+ Add Work" button above to add your completed project name and URL.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-28">
+            <div class="glass rounded-3xl p-6 sm:p-10">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Left Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-1">03. Get In Touch</p>
+                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Let's Connect</h2>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                Have a project idea, opportunity, or question? Send me a message using the form and I'll get back to you as soon as possible.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-indigo-500"></i>
+                            <span>CHARUSAT, Gujarat, India</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Form -->
+                    <form id="contactForm" class="lg:col-span-7 space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="contactName" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name</label>
+                                <input id="contactName" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="contactEmail" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Email</label>
+                                <input id="contactEmail" type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="contactSubject" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Subject</label>
+                            <input id="contactSubject" type="text" required placeholder="Project Collaboration / Hello!" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="contactMessage" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Message</label>
+                            <textarea id="contactMessage" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01]">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 px-4 text-center">
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+            © <span id="year"></span> <span id="footerName" class="font-semibold text-slate-700 dark:text-slate-200">Het Patel</span> (24DCE090). Built with interactive UI/UX.
+        </p>
+    </footer>
+
+    <!-- MODAL: ADD / EDIT WORK -->
+    <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="w-full max-w-md glass bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-700 animate-fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="workModalTitle" class="text-xl font-bold">Add Completed Work</h3>
+                <button data-close="workModal" class="p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="workForm" class="space-y-4">
+                <input type="hidden" id="editWorkIndex" value="-1">
+                <div class="space-y-1.5">
+                    <label for="workNameInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Project Name *</label>
+                    <input id="workNameInput" type="text" required placeholder="e.g., MediSlot — Clinic App" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="workUrlInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Project URL *</label>
+                    <input id="workUrlInput" type="url" required placeholder="https://your-project-link.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="workDescInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Short Description (Optional)</label>
+                    <textarea id="workDescInput" rows="2" placeholder="What does this project do?" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="workTagsInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Tags (comma separated)</label>
+                    <input id="workTagsInput" type="text" placeholder="React, Tailwind, Node.js" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" data-close="workModal" class="px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CUSTOMIZE PROFILE -->
+    <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="w-full max-w-lg glass bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-700 animate-fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="text-xl font-bold">Customize Your Portfolio</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Changes are saved automatically in your browser.</p>
+                </div>
+                <button data-close="customizeModal" class="p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="customizeForm" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="profileNameInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Display Name</label>
+                    <input id="profileNameInput" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="profileRoleInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Role / Tagline</label>
+                    <input id="profileRoleInput" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="profileQuoteInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inspiring Quote</label>
+                    <textarea id="profileQuoteInput" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="profileBioInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Short Bio</label>
+                    <textarea id="profileBioInput" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"></textarea>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="profileSkillsInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Skills (comma separated)</label>
+                    <input id="profileSkillsInput" type="text" placeholder="HTML, CSS, JavaScript, React, Python" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" id="resetProfileBtn" class="text-xs font-medium text-rose-500 hover:underline">Reset Defaults</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-close="customizeModal" class="px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">Cancel</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">Save Changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl animate-fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Done!</span>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // --- Default Data ---
+        const DEFAULT_PROFILE = {
+            name: "Het Patel",
+            role: "Computer Engineering Student & Full-Stack Developer",
+            bio: "Passionate about building clean, interactive web applications and solving real-world problems with modern technologies at CHARUSAT.",
+            quote: "First, solve the problem. Then, write the code. Build things that matter.",
+            skills: ["HTML5", "Tailwind CSS", "JavaScript", "React", "Node.js", "C++", "Java", "Git"]
+        };
+
+        const DEFAULT_PROJECTS = [
+            {
+                name: "MediSlot — Clinic Appointment Booking",
+                url: "https://github.com",
+                description: "Smart web platform for scheduling clinic appointments, managing doctors, and tracking patient slots seamlessly.",
+                tags: ["Web App", "UI/UX", "Full-Stack"]
+            },
+            {
+                name: "Alumni Management System",
+                url: "https://github.com",
+                description: "Centralized portal connecting university alumni, students, and events with interactive directories.",
+                tags: ["Database", "Portal", "JavaScript"]
+            }
+        ];
+
+        const STORAGE_KEYS = {
+            profile: "het_portfolio_profile_v1",
+            projects: "het_portfolio_projects_v1",
+            theme: "het_portfolio_theme_v1"
+        };
+
+        // --- State ---
+        let profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile)) || { ...DEFAULT_PROFILE };
+        let projects = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects)) || [...DEFAULT_PROJECTS];
+
+        // --- Helpers ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = message;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function normalizeUrl(url) {
+            if (!url) return "#";
+            const trimmed = url.trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return "https://" + trimmed;
+        }
+
+        // --- Theme Handling ---
+        function initTheme() {
+            const saved = localStorage.getItem(STORAGE_KEYS.theme);
+            if (saved === "light") {
+                document.documentElement.classList.remove("dark");
+            } else {
+                document.documentElement.classList.add("dark");
+            }
+        }
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            const isDark = document.documentElement.classList.toggle("dark");
+            localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+            lucide.createIcons();
+        });
+
+        // --- Render Profile ---
+        function renderProfile() {
+            document.getElementById("navName").textContent = profile.name;
+            document.getElementById("heroName").textContent = profile.name;
+            document.getElementById("cardName").textContent = profile.name;
+            document.getElementById("footerName").textContent = profile.name;
+            document.getElementById("heroRole").textContent = profile.role;
+            document.getElementById("heroBio").textContent = profile.bio;
+            document.getElementById("heroQuote").textContent = `"${profile.quote.replace(/^"|"$/g, '')}"`;
+            document.title = `${profile.name} | Portfolio`;
+
+            const skillsContainer = document.getElementById("skillsContainer");
+            skillsContainer.innerHTML = profile.skills.map(skill => `
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                    ${escapeHtml(skill)}
+                </span>
+            `).join("");
+        }
+
+        // --- Render Projects (Work Box) ---
+        function renderProjects() {
+            const grid = document.getElementById("workGrid");
+            const emptyState = document.getElementById("emptyWorkState");
+            const badge = document.getElementById("projectCountBadge");
+
+            badge.textContent = `${projects.length} ${projects.length === 1 ? "Project" : "Projects"}`;
+
+            if (projects.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = projects.map((proj, index) => {
+                const safeUrl = normalizeUrl(proj.url);
+                const tagsHtml = (proj.tags || []).slice(0, 3).map(tag => `
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${escapeHtml(tag)}
+                    </span>
+                `).join("");
+
+                return `
+                    <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                                    <button onclick="openEditWork(${index})" title="Edit Project" class="p-1.5 rounded-lg hover:bg-indigo-500/15 text-slate-500 hover:text-indigo-500 transition-colors">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="deleteWork(${index})" title="Delete Project" class="p-1.5 rounded-lg hover:bg-rose-500/15 text-slate-500 hover:text-rose-500 transition-colors">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Clicking project name directly opens URL -->
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-start gap-1.5 group/link">
+                                <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-white group-hover/link:text-indigo-600 dark:group-hover/link:text-indigo-400 transition-colors">
+                                    ${escapeHtml(proj.name)}
+                                </h3>
+                                <i data-lucide="external-link" class="w-4 h-4 shrink-0 mt-0.5 text-slate-400 group-hover/link:text-indigo-500 transition-colors"></i>
+                            </a>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                ${escapeHtml(proj.description || "Click the project name to visit the live website.")}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${tagsHtml || '<span class="text-xs text-slate-400 font-mono">Project</span>'}
+                            </div>
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+                                Visit →
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // --- Modal Controls ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        document.querySelectorAll("[data-close]").forEach(btn => {
+            btn.addEventListener("click", () => closeModal(btn.dataset.close));
+        });
+
+        ["workModal", "customizeModal"].forEach(id => {
+            document.getElementById(id).addEventListener("click", (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        // --- Work CRUD ---
+        document.getElementById("openAddWorkBtn").addEventListener("click", () => {
+            document.getElementById("workModalTitle").textContent = "Add Completed Work";
+            document.getElementById("editWorkIndex").value = "-1";
+            document.getElementById("workForm").reset();
+            openModal("workModal");
+        });
+
+        window.openEditWork = function(index) {
+            const proj = projects[index];
+            document.getElementById("workModalTitle").textContent = "Edit Work";
+            document.getElementById("editWorkIndex").value = String(index);
+            document.getElementById("workNameInput").value = proj.name;
+            document.getElementById("workUrlInput").value = proj.url;
+            document.getElementById("workDescInput").value = proj.description || "";
+            document.getElementById("workTagsInput").value = (proj.tags || []).join(", ");
+            openModal("workModal");
+        };
+
+        window.deleteWork = function(index) {
+            const removed = projects[index];
+            projects.splice(index, 1);
+            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+            renderProjects();
+            showToast(`Removed "${removed.name}"`);
+        };
+
+        document.getElementById("workForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const index = parseInt(document.getElementById("editWorkIndex").value, 10);
+            const newProj = {
+                name: document.getElementById("workNameInput").value.trim(),
+                url: normalizeUrl(document.getElementById("workUrlInput").value),
+                description: document.getElementById("workDescInput").value.trim(),
+                tags: document.getElementById("workTagsInput").value
+                    .split(",")
+                    .map(t => t.trim())
+                    .filter(Boolean)
+            };
+
+            if (index >= 0) {
+                projects[index] = newProj;
+                showToast("Project updated!");
+            } else {
+                projects.unshift(newProj);
+                showToast("New project added to Work Box!");
+            }
+
+            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+            renderProjects();
+            closeModal("workModal");
+        });
+
+        // --- Profile Customizer ---
+        function openCustomize() {
+            document.getElementById("profileNameInput").value = profile.name;
+            document.getElementById("profileRoleInput").value = profile.role;
+            document.getElementById("profileQuoteInput").value = profile.quote;
+            document.getElementById("profileBioInput").value = profile.bio;
+            document.getElementById("profileSkillsInput").value = profile.skills.join(", ");
+            openModal("customizeModal");
+        }
+
+        ["openCustomizeBtn", "mobileCustomizeBtn", "heroCustomizeBtn", "aboutCustomizeBtn"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener("click", () => {
+                document.getElementById("mobileMenu").classList.add("hidden");
+                openCustomize();
+            });
+        });
+
+        document.getElementById("customizeForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            profile = {
+                name: document.getElementById("profileNameInput").value.trim() || DEFAULT_PROFILE.name,
+                role: document.getElementById("profileRoleInput").value.trim() || DEFAULT_PROFILE.role,
+                quote: document.getElementById("profileQuoteInput").value.trim() || DEFAULT_PROFILE.quote,
+                bio: document.getElementById("profileBioInput").value.trim() || DEFAULT_PROFILE.bio,
+                skills: document.getElementById("profileSkillsInput").value
+                    .split(",")
+                    .map(s => s.trim())
+                    .filter(Boolean)
+            };
+            localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+            renderProfile();
+            closeModal("customizeModal");
+            showToast("Profile & quote updated!");
+        });
+
+        document.getElementById("resetProfileBtn").addEventListener("click", () => {
+            profile = { ...DEFAULT_PROFILE };
+            localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+            renderProfile();
+            closeModal("customizeModal");
+            showToast("Profile reset to defaults.");
+        });
+
+        // --- Mobile Menu ---
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                document.getElementById("mobileMenu").classList.add("hidden");
+            });
+        });
+
+        // --- Contact Form (mailto) ---
+        document.getElementById("contactForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const subject = document.getElementById("contactSubject").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
+
+            const body = `Hi Het,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`;
+            const mailtoUrl = `mailto:hetbpatel212006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailtoUrl;
+            showToast("Opening your email client to send the message!");
+            e.target.reset();
+        });
+
+        // --- Initialize ---
+        document.getElementById("year").textContent = new Date().getFullYear();
+        initTheme();
+        renderProfile();
+        renderProjects();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
