@@ -500,7 +500,11 @@
     </div>
 
     <!-- APPLICATION SCRIPT -->
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         // --- Owner Passcode (Only you can unlock edit controls) ---
         const OWNER_CODE = "2108";
 
@@ -559,16 +563,71 @@
         ];
 
         const STORAGE_KEYS = {
-            profile: "het_portfolio_profile_v2",
-            projects: "het_portfolio_projects_v2",
             theme: "het_portfolio_theme_v1",
             adminSession: "het_portfolio_admin_unlocked"
         };
 
         // --- State ---
-        let profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile)) || { ...DEFAULT_PROFILE };
-        let projects = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects)) || [...DEFAULT_PROJECTS];
+        let profile = { ...DEFAULT_PROFILE };
+        let projects = [...DEFAULT_PROJECTS];
         let isAdmin = sessionStorage.getItem(STORAGE_KEYS.adminSession) === "true";
+
+        // --- Cloud Sync Setup (Firebase Firestore) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'het-portfolio-24dce090';
+        const hasFirebaseConfig = typeof __firebase_config !== 'undefined';
+        let db = null;
+        let auth = null;
+        let portfolioDocRef = null;
+
+        async function initCloudSync() {
+            if (!hasFirebaseConfig) {
+                return;
+            }
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) return;
+
+                portfolioDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio', 'main');
+
+                onSnapshot(portfolioDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (data.profile) profile = { ...DEFAULT_PROFILE, ...data.profile };
+                        if (Array.isArray(data.projects)) projects = data.projects;
+                        renderProfile();
+                        renderProjects();
+                    }
+                }, (error) => {
+                    console.warn("Cloud sync read error:", error);
+                });
+            } catch (err) {
+                console.warn("Cloud sync unavailable, using default data:", err);
+            }
+        }
+
+        async function saveToCloud() {
+            if (!portfolioDocRef || !auth?.currentUser) return;
+            try {
+                await setDoc(portfolioDocRef, {
+                    profile,
+                    projects,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.warn("Cloud sync save error:", err);
+                showToast("Saved locally. Cloud sync error.");
+            }
+        }
 
         // --- Helpers ---
         function showToast(message) {
@@ -643,7 +702,7 @@
             showToast("Edit mode locked.");
         });
 
-        // --- Theme Handling ---
+        // --- Theme Handling (Dark / Light Mode) ---
         function initTheme() {
             const saved = localStorage.getItem(STORAGE_KEYS.theme);
             if (saved === "light") {
@@ -769,7 +828,7 @@
             });
         });
 
-        // --- Work CRUD (Protected by isAdmin) ---
+        // --- Work CRUD (Protected by isAdmin + Synced to Cloud) ---
         document.getElementById("openAddWorkBtn").addEventListener("click", () => {
             if (!isAdmin) return;
             document.getElementById("workModalTitle").textContent = "Add Completed Work";
@@ -790,16 +849,16 @@
             openModal("workModal");
         };
 
-        window.deleteWork = function(index) {
+        window.deleteWork = async function(index) {
             if (!isAdmin) return;
             const removed = projects[index];
             projects.splice(index, 1);
-            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
             renderProjects();
+            await saveToCloud();
             showToast(`Removed "${removed.name}"`);
         };
 
-        document.getElementById("workForm").addEventListener("submit", (e) => {
+        document.getElementById("workForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             if (!isAdmin) return;
             const index = parseInt(document.getElementById("editWorkIndex").value, 10);
@@ -821,12 +880,12 @@
                 showToast("New project added to Work Box!");
             }
 
-            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
             renderProjects();
+            await saveToCloud();
             closeModal("workModal");
         });
 
-        // --- Profile Customizer (Protected by isAdmin) ---
+        // --- Profile Customizer (Protected by isAdmin + Synced to Cloud) ---
         function openCustomize() {
             if (!isAdmin) return;
             document.getElementById("profileNameInput").value = profile.name;
@@ -845,7 +904,7 @@
             });
         });
 
-        document.getElementById("customizeForm").addEventListener("submit", (e) => {
+        document.getElementById("customizeForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             if (!isAdmin) return;
             profile = {
@@ -858,22 +917,22 @@
                     .map(s => s.trim())
                     .filter(Boolean)
             };
-            localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
             renderProfile();
+            await saveToCloud();
             closeModal("customizeModal");
             showToast("Profile & quote updated!");
         });
 
-        document.getElementById("resetProfileBtn").addEventListener("click", () => {
+        document.getElementById("resetProfileBtn").addEventListener("click", async () => {
             if (!isAdmin) return;
             profile = { ...DEFAULT_PROFILE };
-            localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
             renderProfile();
+            await saveToCloud();
             closeModal("customizeModal");
             showToast("Profile reset to defaults.");
         });
 
-        // --- Sync / Export Data for All Devices (Admin Only) ---
+        // --- Sync / Export Data for GitHub Backup (Admin Only) ---
         document.getElementById("exportDataBtn").addEventListener("click", () => {
             if (!isAdmin) return;
             const snippet = `const DEFAULT_PROFILE = ${JSON.stringify(profile, null, 4)};\n\nconst DEFAULT_PROJECTS = ${JSON.stringify(projects, null, 4)};`;
@@ -949,6 +1008,7 @@
         renderProfile();
         renderProjects();
         lucide.createIcons();
+        initCloudSync();
     </script>
 </body>
 </html>
