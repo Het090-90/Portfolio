@@ -81,6 +81,21 @@
         .animation-delay-2000 { animation-delay: 2s; }
         .animation-delay-4000 { animation-delay: 4s; }
 
+        /* Hide all editing controls until owner unlocks with code 2108 */
+        body:not(.admin-mode) .admin-only {
+            display: none !important;
+        }
+
+        /* Subtle shake when wrong 4-digit code is entered */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -126,7 +141,7 @@
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2">
-                <button id="openCustomizeBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all">
+                <button id="openCustomizeBtn" class="admin-only hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all">
                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                     Customize
                 </button>
@@ -147,7 +162,7 @@
                 <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">About</a>
                 <a href="#work" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">Work</a>
                 <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-500/10">Contact</a>
-                <button id="mobileCustomizeBtn" class="mt-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white">
+                <button id="mobileCustomizeBtn" class="admin-only mt-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                     Edit Profile & Quote
                 </button>
@@ -193,7 +208,7 @@
                             <i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i>
                             Contact Me
                         </a>
-                        <button id="heroCustomizeBtn" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                        <button id="heroCustomizeBtn" class="admin-only inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                             <i data-lucide="pencil" class="w-4 h-4"></i>
                             Edit Details
                         </button>
@@ -240,7 +255,7 @@
                         <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-1">01. About & Skills</p>
                         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Who I Am & What I Use</h2>
                     </div>
-                    <button id="aboutCustomizeBtn" class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white transition-all">
+                    <button id="aboutCustomizeBtn" class="admin-only inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white transition-all">
                         <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
                         Customize Profile
                     </button>
@@ -283,11 +298,11 @@
                 <div>
                     <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold mb-1">02. Completed Projects</p>
                     <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Work Box</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any project name to open its live URL. Use the <span class="font-bold text-indigo-500">+</span> button to upload new work.</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any project name to open its live URL.<span class="admin-only"> Use the <span class="font-bold text-indigo-500">+</span> button to upload new work.</span></p>
                 </div>
 
-                <!-- Prominent + Add Work Button -->
-                <button id="openAddWorkBtn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.03] active:scale-[0.98] self-start sm:self-auto">
+                <!-- Prominent + Add Work Button (Admin Only) -->
+                <button id="openAddWorkBtn" class="admin-only inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.03] active:scale-[0.98] self-start sm:self-auto">
                     <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                     </span>
@@ -333,33 +348,33 @@
                     </div>
 
                     <!-- Right Contact Form -->
-                    <form id="contactForm" class="lg:col-span-7 space-y-4">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div class="space-y-1.5">
-                                <label for="contactName" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name</label>
-                                <input id="contactName" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
-                            </div>
-                            <div class="space-y-1.5">
-                                <label for="contactEmail" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Email</label>
-                                <input id="contactEmail" type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
-                            </div>
-                        </div>
+            <form id="contactForm" class="lg:col-span-7 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="contactName" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Name</label>
+                  <input id="contactName" name="name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                </div>
+                <div class="space-y-1.5">
+                  <label for="contactEmail" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Your Email</label>
+                  <input id="contactEmail" name="email" type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+                </div>
+              </div>
 
-                        <div class="space-y-1.5">
-                            <label for="contactSubject" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Subject</label>
-                            <input id="contactSubject" type="text" required placeholder="Project Collaboration / Hello!" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
-                        </div>
+              <div class="space-y-1.5">
+                <label for="contactSubject" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Subject</label>
+                <input id="contactSubject" name="subject" type="text" required placeholder="Project Collaboration / Hello!" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition-all">
+              </div>
 
-                        <div class="space-y-1.5">
-                            <label for="contactMessage" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Message</label>
-                            <textarea id="contactMessage" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none transition-all"></textarea>
-                        </div>
+              <div class="space-y-1.5">
+                <label for="contactMessage" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Message</label>
+                <textarea id="contactMessage" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none transition-all"></textarea>
+              </div>
 
-                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01]">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            Send Message
-                        </button>
-                    </form>
+              <button id="contactSubmitBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="contactSubmitText">Send Message</span>
+              </button>
+            </form>
                 </div>
             </div>
         </section>
@@ -371,6 +386,28 @@
             © <span id="year"></span> <span id="footerName" class="font-semibold text-slate-700 dark:text-slate-200">Het Patel</span> (24DCE090). Built with interactive UI/UX.
         </p>
     </footer>
+
+    <!-- TINY 4-DIGIT OWNER CODE BOX (BOTTOM-LEFT) -->
+    <div id="ownerCodeWidget" class="fixed bottom-3 left-3 z-50 flex items-center gap-1.5 opacity-60 hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        <input
+            id="ownerCodeInput"
+            type="password"
+            maxlength="4"
+            inputmode="numeric"
+            autocomplete="off"
+            aria-label="Owner 4-digit code"
+            placeholder="••••"
+            class="w-16 px-2 py-1 text-center text-[11px] font-mono tracking-[0.25em] rounded-lg glass bg-white/80 dark:bg-slate-900/80 border border-slate-300/70 dark:border-slate-700/70 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
+        >
+        <button
+            id="lockAdminBtn"
+            type="button"
+            title="Lock Edit Mode"
+            class="admin-only p-1.5 rounded-lg bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/20 hover:text-rose-500 hover:border-rose-500/30 transition-all"
+        >
+            <i data-lucide="unlock" class="w-3 h-3"></i>
+        </button>
+    </div>
 
     <!-- MODAL: ADD / EDIT WORK -->
     <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
@@ -459,6 +496,9 @@
 
     <!-- APPLICATION SCRIPT -->
     <script>
+        // --- Owner Passcode ---
+        const OWNER_CODE = "2108";
+
         // --- Default Data ---
         const DEFAULT_PROFILE = {
             name: "Het Patel",
@@ -486,12 +526,14 @@
         const STORAGE_KEYS = {
             profile: "het_portfolio_profile_v1",
             projects: "het_portfolio_projects_v1",
-            theme: "het_portfolio_theme_v1"
+            theme: "het_portfolio_theme_v1",
+            adminSession: "het_portfolio_admin_unlocked"
         };
 
         // --- State ---
         let profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile)) || { ...DEFAULT_PROFILE };
         let projects = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects)) || [...DEFAULT_PROJECTS];
+        let isAdmin = sessionStorage.getItem(STORAGE_KEYS.adminSession) === "true";
 
         // --- Helpers ---
         function showToast(message) {
@@ -518,6 +560,53 @@
             if (/^https?:\/\//i.test(trimmed)) return trimmed;
             return "https://" + trimmed;
         }
+
+        // --- Admin Mode State ---
+        function applyAdminState() {
+            document.body.classList.toggle("admin-mode", isAdmin);
+            const codeInput = document.getElementById("ownerCodeInput");
+            if (isAdmin) {
+                codeInput.value = "";
+                codeInput.placeholder = "OPEN";
+                codeInput.classList.add("border-emerald-500/60", "text-emerald-600", "dark:text-emerald-400");
+                codeInput.classList.remove("border-slate-300/70", "dark:border-slate-700/70", "border-rose-500");
+            } else {
+                codeInput.placeholder = "••••";
+                codeInput.classList.remove("border-emerald-500/60", "text-emerald-600", "dark:text-emerald-400");
+                codeInput.classList.add("border-slate-300/70", "dark:border-slate-700/70");
+            }
+            lucide.createIcons();
+        }
+
+        // --- Bottom-Left 4-Digit Code Box ---
+        const ownerCodeInput = document.getElementById("ownerCodeInput");
+        ownerCodeInput.addEventListener("input", () => {
+            const val = ownerCodeInput.value.trim();
+            if (val.length === 4) {
+                if (val === OWNER_CODE) {
+                    isAdmin = true;
+                    sessionStorage.setItem(STORAGE_KEYS.adminSession, "true");
+                    ownerCodeInput.blur();
+                    applyAdminState();
+                    showToast("Edit mode unlocked!");
+                } else {
+                    ownerCodeInput.classList.remove("animate-shake");
+                    void ownerCodeInput.offsetWidth;
+                    ownerCodeInput.classList.add("animate-shake", "border-rose-500");
+                    setTimeout(() => {
+                        ownerCodeInput.value = "";
+                        ownerCodeInput.classList.remove("border-rose-500");
+                    }, 400);
+                }
+            }
+        });
+
+        document.getElementById("lockAdminBtn").addEventListener("click", () => {
+            isAdmin = false;
+            sessionStorage.removeItem(STORAGE_KEYS.adminSession);
+            applyAdminState();
+            showToast("Edit mode locked.");
+        });
 
         // --- Theme Handling ---
         function initTheme() {
@@ -584,7 +673,7 @@
                                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="folder-git-2" class="w-5 h-5"></i>
                                 </div>
-                                <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                                <div class="admin-only flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
                                     <button onclick="openEditWork(${index})" title="Edit Project" class="p-1.5 rounded-lg hover:bg-indigo-500/15 text-slate-500 hover:text-indigo-500 transition-colors">
                                         <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                     </button>
@@ -645,8 +734,9 @@
             });
         });
 
-        // --- Work CRUD ---
+        // --- Work CRUD (Protected by isAdmin) ---
         document.getElementById("openAddWorkBtn").addEventListener("click", () => {
+            if (!isAdmin) return;
             document.getElementById("workModalTitle").textContent = "Add Completed Work";
             document.getElementById("editWorkIndex").value = "-1";
             document.getElementById("workForm").reset();
@@ -654,6 +744,7 @@
         });
 
         window.openEditWork = function(index) {
+            if (!isAdmin) return;
             const proj = projects[index];
             document.getElementById("workModalTitle").textContent = "Edit Work";
             document.getElementById("editWorkIndex").value = String(index);
@@ -665,6 +756,7 @@
         };
 
         window.deleteWork = function(index) {
+            if (!isAdmin) return;
             const removed = projects[index];
             projects.splice(index, 1);
             localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
@@ -674,6 +766,7 @@
 
         document.getElementById("workForm").addEventListener("submit", (e) => {
             e.preventDefault();
+            if (!isAdmin) return;
             const index = parseInt(document.getElementById("editWorkIndex").value, 10);
             const newProj = {
                 name: document.getElementById("workNameInput").value.trim(),
@@ -698,8 +791,9 @@
             closeModal("workModal");
         });
 
-        // --- Profile Customizer ---
+        // --- Profile Customizer (Protected by isAdmin) ---
         function openCustomize() {
+            if (!isAdmin) return;
             document.getElementById("profileNameInput").value = profile.name;
             document.getElementById("profileRoleInput").value = profile.role;
             document.getElementById("profileQuoteInput").value = profile.quote;
@@ -718,6 +812,7 @@
 
         document.getElementById("customizeForm").addEventListener("submit", (e) => {
             e.preventDefault();
+            if (!isAdmin) return;
             profile = {
                 name: document.getElementById("profileNameInput").value.trim() || DEFAULT_PROFILE.name,
                 role: document.getElementById("profileRoleInput").value.trim() || DEFAULT_PROFILE.role,
@@ -735,6 +830,7 @@
         });
 
         document.getElementById("resetProfileBtn").addEventListener("click", () => {
+            if (!isAdmin) return;
             profile = { ...DEFAULT_PROFILE };
             localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
             renderProfile();
@@ -752,25 +848,52 @@
             });
         });
 
-        // --- Contact Form (mailto) ---
-        document.getElementById("contactForm").addEventListener("submit", (e) => {
+        // --- Contact Form (Direct Email via FormSubmit) ---
+        document.getElementById("contactForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const name = document.getElementById("contactName").value.trim();
-            const email = document.getElementById("contactEmail").value.trim();
-            const subject = document.getElementById("contactSubject").value.trim();
-            const message = document.getElementById("contactMessage").value.trim();
+            const form = e.target;
+            const submitBtn = document.getElementById("contactSubmitBtn");
+            const submitText = document.getElementById("contactSubmitText");
 
-            const body = `Hi Het,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`;
-            const mailtoUrl = `mailto:hetbpatel212006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const payload = {
+                name: document.getElementById("contactName").value.trim(),
+                email: document.getElementById("contactEmail").value.trim(),
+                subject: document.getElementById("contactSubject").value.trim(),
+                message: document.getElementById("contactMessage").value.trim(),
+                _captcha: "false"
+            };
 
-            window.location.href = mailtoUrl;
-            showToast("Opening your email client to send the message!");
-            e.target.reset();
+            submitBtn.disabled = true;
+            submitText.textContent = "Sending...";
+
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/hetbpatel212006@gmail.com", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    showToast("Message sent successfully!");
+                    form.reset();
+                } else {
+                    showToast("Could not send message. Please try again.");
+                }
+            } catch (error) {
+                showToast("Network error. Please try again later.");
+            } finally {
+                submitBtn.disabled = false;
+                submitText.textContent = "Send Message";
+            }
         });
 
         // --- Initialize ---
         document.getElementById("year").textContent = new Date().getFullYear();
         initTheme();
+        applyAdminState();
         renderProfile();
         renderProjects();
         lucide.createIcons();
