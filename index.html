@@ -540,19 +540,19 @@
             },
             {
                 name: "Logo Redesign",
-                url: "https://github.com/Het090-90",
+                url: "https://github.com/Het090-90/codealpha_task1_logo_redesign",
                 description: "Modernized a brand mark with cleaner geometry, balanced proportions, and scalable vector readability across web and mobile.",
                 tags: ["Canva", "photoshop"]
             },
             {
                 name: "MediSlot — Clinic Appointment Booking",
-                url: "https://github.com",
+                url: "https://github.com/hetbpatel212006-wq/itue301-exam-24dce090-A",
                 description: "Smart web platform for scheduling clinic appointments, managing doctors, and tracking patient slots seamlessly.",
                 tags: ["Web App", "UI/UX", "Full-Stack"]
             },
             {
                 name: "Alumni Management System",
-                url: "https://github.com",
+                url: "https://github.com/Het090-90/Alumni-Management-System",
                 description: "Centralized portal connecting university alumni, students, and events with interactive directories.",
                 tags: ["Database", "Portal", "JavaScript"]
             }
@@ -894,20 +894,25 @@
             });
         });
 
-        // --- Contact Form (Direct Email via FormSubmit) ---
+        // --- Contact Form (Direct Email via FormSubmit with FormData + Fallback) ---
         document.getElementById("contactForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const form = e.target;
             const submitBtn = document.getElementById("contactSubmitBtn");
             const submitText = document.getElementById("contactSubmitText");
 
-            const payload = {
-                name: document.getElementById("contactName").value.trim(),
-                email: document.getElementById("contactEmail").value.trim(),
-                subject: document.getElementById("contactSubject").value.trim(),
-                message: document.getElementById("contactMessage").value.trim(),
-                _captcha: "false"
-            };
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const subject = document.getElementById("contactSubject").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
+
+            const formData = new FormData();
+            formData.append("name", name);
+            formData.append("email", email);
+            formData.append("subject", subject);
+            formData.append("message", message);
+            formData.append("_captcha", "false");
+            formData.append("_template", "table");
 
             submitBtn.disabled = true;
             submitText.textContent = "Sending...";
@@ -915,21 +920,24 @@
             try {
                 const response = await fetch("https://formsubmit.co/ajax/hetbpatel212006@gmail.com", {
                     method: "POST",
+                    body: formData,
                     headers: {
-                        "Content-Type": "application/json",
                         "Accept": "application/json"
-                    },
-                    body: JSON.stringify(payload)
+                    }
                 });
 
-                if (response.ok) {
-                    showToast("Message sent successfully!");
+                const result = await response.json().catch(() => ({}));
+                if (response.ok || result.success === "true" || result.success === true) {
+                    showToast("Message sent! Check Gmail to confirm if it's your first time.");
                     form.reset();
                 } else {
-                    showToast("Could not send message. Please try again.");
+                    throw new Error("FormSubmit rejected request");
                 }
             } catch (error) {
-                showToast("Network error. Please try again later.");
+                // Fallback to mailto if network/ad-blocker blocks FormSubmit
+                const body = `Hi Het,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`;
+                window.location.href = `mailto:hetbpatel212006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                showToast("Blocked by browser/network — opening your email app instead.");
             } finally {
                 submitBtn.disabled = false;
                 submitText.textContent = "Send Message";
