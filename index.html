@@ -141,6 +141,10 @@
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2">
+                <button id="exportDataBtn" title="Copy data to save permanently on GitHub" class="admin-only hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all">
+                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                    Sync
+                </button>
                 <button id="openCustomizeBtn" class="admin-only hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 border border-indigo-500/20 transition-all">
                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                     Customize
@@ -837,6 +841,23 @@
             renderProfile();
             closeModal("customizeModal");
             showToast("Profile reset to defaults.");
+        });
+
+        // --- Sync / Export Data for All Devices (Admin Only) ---
+        document.getElementById("exportDataBtn").addEventListener("click", () => {
+            if (!isAdmin) return;
+            const snippet = `const DEFAULT_PROFILE = ${JSON.stringify(profile, null, 4)};\n\nconst DEFAULT_PROJECTS = ${JSON.stringify(projects, null, 4)};`;
+            const temp = document.createElement("textarea");
+            temp.value = snippet;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied! Paste into DEFAULT_PROFILE & DEFAULT_PROJECTS on GitHub.");
+            } catch (err) {
+                showToast("Could not copy automatically.");
+            }
+            document.body.removeChild(temp);
         });
 
         // --- Mobile Menu ---
